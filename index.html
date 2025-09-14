@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defense Soldier Prep (Web Mockup)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f0f0f0;
+            overflow-x: hidden; /* Prevent horizontal scroll from slider */
+        }
+
+        /* Splash Screen */
+        .splash-screen {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #a5d6a7; /* green.shade200 */
+            color: white;
+            text-align: center;
+            transition: opacity 1s ease-in-out;
+            opacity: 1;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .splash-icon {
+            font-size: 100px;
+            margin-bottom: 20px;
+        }
+        .splash-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .splash-subtitle {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Home Page */
+        .home-page {
+            display: none; /* Hidden by default */
+            padding-top: 56px; /* For fixed app bar */
+        }
+        .app-bar {
+            background-color: #4CAF50; /* Primary Green */
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 999;
+        }
+
+        /* Image Slider */
+        .slider-container {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            position: relative;
+        }
+        .slider-track {
+            display: flex;
+            width: 300%; /* 3 images * 100% */
+            height: 100%;
+            transition: transform 0.5s ease-in-out;
+        }
+        .slider-image {
+            width: 100%;
+            flex-shrink: 0; /* Prevent images from shrinking */
+            object-fit: cover;
+        }
+
+        /* Grid Menu */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 15px;
+        }
+        .grid-item {
+            background-color: #c8e6c9; /* green.shade100 */
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+        }
+        .grid-item:hover {
+            transform: translateY(-5px);
+        }
+        .grid-item-icon {
+            font-size: 40px;
+            color: #4CAF50; /* Green */
+            margin-bottom: 10px;
+        }
+        .grid-item-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Detail Page (Simple Mockup) */
+        .detail-page {
+            display: none; /* Hidden by default */
+            padding: 20px;
+            padding-top: 76px; /* For app bar */
+        }
+        .detail-page h2 {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        .detail-page p {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #555;
+        }
+        .back-button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        /* BMI Calculator Page (Simple Mockup) */
+        .bmi-calculator-page {
+            display: none;
+            padding: 20px;
+            padding-top: 76px;
+        }
+        .bmi-calculator-page input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .bmi-calculator-page button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        .bmi-result {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #2196F3; /* Blue */
+            font-weight: bold;
+        }
+
+        /* Admin Chat Page (Simple Mockup) */
+        .admin-chat-page {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: calc(100vh - 56px); /* Adjust for app bar */
+            padding: 20px;
+            padding-top: 76px;
+        }
+        .admin-chat-page button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 250px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-chat-page button i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+
+        /* Font Awesome for Icons (similar to Material Icons) */
+        @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
+    </style>
+</head>
+<body>
+
+    <!-- Splash Screen -->
+    <div id="splashScreen" class="splash-screen">
+        <i class="fas fa-shield-alt splash-icon"></i>
+        <div class="splash-title">Bangladesh Defense Preparation</div>
+        <div class="splash-subtitle">Welcome to your ultimate defense guide!</div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="homePage" class="home-page">
+        <div class="app-bar">Defense Preparation</div>
+        <div class="slider-container">
+            <div id="sliderTrack" class="slider-track">
+                <img src="https://i.ibb.co/VxpTgHg/army.jpg" alt="Army" class="slider-image">
+                <img src="https://i.ibb.co/0yQWjBL/navy.jpg" alt="Navy" class="slider-image">
+                <img src="https://i.ibb.co/fYzLQgK/airforce.jpg" alt="Airforce" class="slider-image">
+            </div>
+        </div>
+        <div class="grid-container" id="menuGrid">
+            <!-- Grid items will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Detail Page (Generic) -->
+    <div id="detailPage" class="detail-page">
+        <div class="app-bar"></div> <!-- Title will be set by JS -->
+        <h2></h2>
+        <p>এখানে কন্টেন্ট আসবে। এটি আপনার নোটস, এমসিকিউ, এবং প্রস্তুতির বিষয়বস্তু রাখার জায়গা।</p>
+        <p>👉 এখানে আপনি নোটস, এমসিকিউ, প্রস্তুতির টপিক্স রাখতে পারবেন।</p>
+        <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+    </div>
+
+    <!-- BMI Calculator Page -->
+    <div id="bmiCalculatorPage" class="bmi-calculator-page">
+        <div class="app-bar">BMI ক্যালকুলেটর</div>
+        <input type="number" id="heightInput" placeholder="উচ্চতা (সেমি)">
+        <input type="number" id="weightInput" placeholder="ওজন (কেজি)">
+        <button onclick="calculateBMI()">ক্যালকুলেট করুন</button>
+        <div id="bmiResult" class="bmi-result"></div>
+        <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+    </div>
+
+    <!-- Facebook Video Page -->
+    <div id="facebookVideoPage" class="detail-page">
+        <div class="app-bar">Facebook Videos</div>
+        <h2>Facebook Videos</h2>
+        <p>Sorry, embedding Facebook videos directly into a simple HTML snippet like this for a live feed is complex and usually requires an API or iframe. This is a placeholder.</p>
+        <p>You would typically use an `<iframe>` or Facebook's SDK here.</p>
+        <a href="https://www.facebook.com/YourPageVideos" target="_blank" style="display: inline-block; margin-top: 15px; background-color: #1877F2; color: white; padding: 10px 15px; border-radius: 5px; text-decoration: none;">Go to Facebook Videos</a>
+        <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+    </div>
+
+    <!-- Admin Chat Page -->
+    <div id="adminChatPage" class="admin-chat-page">
+        <div class="app-bar">Admin Chat</div>
+        <button onclick="window.open('https://m.me/yourfacebookid', '_blank')"><i class="fab fa-facebook-messenger"></i> Messenger এ চ্যাট করুন</button>
+        <button onclick="window.open('https://wa.me/8801XXXXXXXXX', '_blank')"><i class="fab fa-whatsapp"></i> WhatsApp এ চ্যাট করুন</button>
+        <button class="back-button" onclick="showHomePage()">← Back to Home</button>
+    </div>
+
+
+    <script>
+        const menuItems = [
+            {"title": "সার্কুলার", "icon": "fas fa-file-alt"},
+            {"title": "BMI ক্যালকুলেটর", "icon": "fas fa-calculator"},
+            {"title": "বাংলা প্রস্তুতি", "icon": "fas fa-book"},
+            {"title": "ইংরেজি প্রস্তুতি", "icon": "fas fa-language"},
+            {"title": "সাধারণ জ্ঞান", "icon": "fas fa-lightbulb"},
+            {"title": "বিজ্ঞান প্রস্তুতি", "icon": "fas fa-flask"},
+            {"title": "পদার্থবিজ্ঞান", "icon": "fas fa-bolt"},
+            {"title": "উচ্চতর গণিত", "icon": "fas fa-square-root-alt"},
+            {"title": "এডমিন চ্যাট", "icon": "fas fa-comments"},
+            {"title": "ফেসবুক ভিডিওস", "icon": "fab fa-facebook-square"}, // Using Facebook icon for videos
+        ];
+
+        let currentSlide = 0;
+        const totalSlides = 3;
+        const sliderTrack = document.getElementById('sliderTrack');
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            updateSlider();
+        }
+
+        function updateSlider() {
+            sliderTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+        }
+
+        // Auto-slide every 3 seconds
+        setInterval(nextSlide, 3000);
+
+        // Populate Grid Menu
+        const menuGrid = document.getElementById('menuGrid');
+        menuItems.forEach(item => {
+            const gridItem = document.createElement('div');
+            gridItem.className = 'grid-item';
+            gridItem.innerHTML = `
+                <i class="${item.icon} grid-item-icon"></i>
+                <div class="grid-item-title">${item.title}</div>
+            `;
+            gridItem.onclick = () => handleMenuItemClick(item.title);
+            menuGrid.appendChild(gridItem);
+        });
+
+        function hideAllPages() {
+            document.getElementById('splashScreen').style.display = 'none';
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('detailPage').style.display = 'none';
+            document.getElementById('bmiCalculatorPage').style.display = 'none';
+            document.getElementById('facebookVideoPage').style.display = 'none';
+            document.getElementById('adminChatPage').style.display = 'none';
+        }
+
+        function showPage(pageId, title = '') {
+            hideAllPages();
+            const page = document.getElementById(pageId);
+            if(page) {
+                page.style.display = 'block';
+                // For pages with an app bar (e.g., detail page)
+                if (page.querySelector('.app-bar')) {
+                    page.querySelector('.app-bar').innerText = title || "Defense Preparation";
+                }
+                // For detail page content title
+                if (pageId === 'detailPage' && title) {
+                    page.querySelector('h2').innerText = title;
+                }
+                 // Special handling for admin chat to make it flex
+                 if (pageId === 'adminChatPage') {
+                    page.style.display = 'flex';
+                }
+            }
+        }
+
+        function showHomePage() {
+             hideAllPages();
+            document.getElementById('homePage').style.display = 'block';
+        }
+
+
+        function handleMenuItemClick(title) {
+            if (title === "BMI ক্যালকুলেটর") {
+                showPage('bmiCalculatorPage', title);
+            } else if (title === "ফেসবুক ভিডিওস") {
+                showPage('facebookVideoPage', title);
+            } else if (title === "এডমিন চ্যাট") {
+                showPage('adminChatPage', title);
+            } else {
+                showPage('detailPage', title);
+            }
+        }
+
+        // BMI Calculator Logic
+        function calculateBMI() {
+            const height = parseFloat(document.getElementById('heightInput').value);
+            const weight = parseFloat(document.getElementById('weightInput').value);
+            const resultDiv = document.getElementById('bmiResult');
+
+            if (isNaN(height) || isNaN(weight) || height <= 0 || weight <= 0) {
+                resultDiv.innerText = "সঠিক উচ্চতা ও ওজন লিখুন।";
+                return;
+            }
+
+            const bmi = weight / Math.pow(height / 100, 2);
+            let category = "";
+            if (bmi < 18.5) {
+                category = " (Underweight)";
+            } else if (bmi < 25) {
+                category = " (Normal)";
+            } else if (bmi < 30) {
+                category = " (Overweight)";
+            } else {
+                category = " (Obese)";
+            }
+            resultDiv.innerText = `BMI = ${bmi.toFixed(2)}${category}`;
+        }
+
+        // Initial load: show splash screen, then home page
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('splashScreen').classList.add('hidden');
+                setTimeout(() => {
+                    document.getElementById('splashScreen').style.display = 'none';
+                    showHomePage();
+                }, 1000); // Wait for fade out transition
+            }, 3000); // 3 seconds splash
+        });
+    </script>
+</body>
+</html>
